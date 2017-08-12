@@ -13,7 +13,7 @@
 * It is preferable to have multiple SharePoint machines. This will come in handy at least for running different versions of the SharePoint. There is always a variety of versions that you would like to develop your components for. Furthermore, often developers are challenged to migrate the solution from one version of the SharePoint to another. Specifically, I use different machines with SharePoint Server 2016, SharePoint Server 2013, SharePoint Foundation 2013, SharePoint Server 2010. Note that particular installation guide will however focus on installing only one machine although the environment that will be installed will be ready to onboard other machines in the future.
 * It is better to avoid installing any applications on domain controller (DC) since domain controller's security policy is different to normal server. Additionally, it will be faster to install further machines. For example, if you run some fatal experiment with the SharePoint, you will be able to create a new SharePoint machine in existing domain. In this scenario we therefore install active directory on a separate machine.
 * There is no strong reason for having separate database and SharePoint machines. In this scenario both SQL Server and SharePoint Server are installed on the same node.
-# Schedule
+# Schedule
 * Preparation and planning ~10 min
 * Creating new machines ~10 min
 * Starting configuration deployment on DC ~5 min
@@ -34,4 +34,33 @@ On compiling machine start the PowerShell window with administrative permissions
 
 ![image](https://user-images.githubusercontent.com/11289124/29239653-f7c8259c-7f5b-11e7-890d-4cc5d6ced9f2.png)
 
+Then run the following commands:
 
+    Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force
+    Install-Module -Name xRemoteDesktopAdmin -Force
+    Install-Module -Name xActiveDirectory -Force
+    Install-Module -Name xSystemSecurity -Force
+    Install-Module -Name xDSCDomainJoin -Force
+    Install-Module -Name xNetworking -Force
+    Install-Module -Name xSQLServer -Force
+    Install-Module -Name xCredSSP -Force
+    Install-Module -Name SharePointDSC -Force
+    Install-Module -Name xWebAdministration -Force
+This will allow compiling configuration. While it's installing let's do some other useful things.
+Before deployment, we need to plan a few simple details:
+1. Active directory domain name. It may be sensible to finish it with 'local' at the end. In this article we are deploying 'lab5.local' but you can come up with your own and update the 'DomainName' parameter in 'configparameters.psd1'.
+2. DC machine name. In this article it will be 'lab5dc1' but feel free to make up your own and update the 'DCMachineName' in in 'configparameters.psd1'.
+3. SharePoint (and SQL) machine name. Similarly, update 'SP2016EntDevMachineName' parameter.
+# Creating virtual machines
+We will only create the one domain controller and the one SharePoint box. Later on you will be able to create more SharePoint and other machines.
+
+Let's start with the domain controller machine.
+
+1. Open Azure Portal and click '+' on the left navigation pane
+2. Type windows server 2016 datacenter. Select a template:
+
+![image](https://user-images.githubusercontent.com/11289124/29239740-d9e74e52-7f5d-11e7-96be-8c6a034b51b6.png)
+
+3. Click 'Create' below the form.
+4. Set the name for the new machine. It must be the same as you specify in 'DCMachineName' parameter.
+5. Choose HDD or SSD depending on your wallet.
