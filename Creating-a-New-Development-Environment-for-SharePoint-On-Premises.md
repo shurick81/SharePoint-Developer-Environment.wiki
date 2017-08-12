@@ -1,4 +1,4 @@
-### Advantages of the environment we get
+# Advantages of the environment you get
 * Separate system accounts to encounter hidden bugs, which is similar to production installations
 * Active Directory in place, which is also 'must have' in production and it is therefore better for debugging
 * Easy to apply further configuration changes with updating DSC. You can start with existing configuration declaration and then grow it to something more specific according to your demands.
@@ -27,6 +27,11 @@ During this scenario we will run some scripts on your client device. We will cal
 Сopy [Scripts](https://github.com/shurick81/SharePoint-Developer-Environment/tree/master/AzureMachines) to your machine.
 You can also clone the repo or fork it if you want to dive into this deeper.
 If you have done it right, should observe the following structure on your developer machine in the Azure folder:
+
 ![image](https://user-images.githubusercontent.com/11289124/29239581-c1ff1228-7f5a-11e7-9bb3-b72a4bacb57f.png)
+
 On compiling machine start the PowerShell window with administrative permissions and CD to the Azure folder:
-![image](https://media.licdn.com/mpr/mpr/AAEAAQAAAAAAAA1QAAAAJDM4MTMwMDE5LTBlMDctNGRkMC1hNjg1LTgzYTZhYzMyMjNjNw.png)
+
+![image](https://user-images.githubusercontent.com/11289124/29239653-f7c8259c-7f5b-11e7-890d-4cc5d6ced9f2.png)
+
+
