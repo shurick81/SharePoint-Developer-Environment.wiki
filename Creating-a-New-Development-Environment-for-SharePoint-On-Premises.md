@@ -64,3 +64,12 @@ Let's start with the domain controller machine.
 3. Click 'Create' below the form.
 4. Set the name for the new machine. It must be the same as you specify in 'DCMachineName' parameter.
 5. Choose 'HDD' or 'SSD' depending on your wallet.
+6. Enter a local administrator that will also become a domain admin.
+7. Update following part of the 'configparameters.ps1' on the compiling machine accordingly:
+    DomainAdminUserName = "dauser1"
+    DomainAdminPassword = "123$%^qweRTY"
+
+![image](https://user-images.githubusercontent.com/11289124/29240218-38511882-7f69-11e7-8454-01d88f52814a.png)
+
+8. Click OK
+9. On the size selection form click View all,
