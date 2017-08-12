@@ -57,10 +57,10 @@ We will only create the one domain controller and the one SharePoint box. Later 
 Let's start with the domain controller machine.
 
 1. Open Azure Portal and click '+' on the left navigation pane
-2. Type windows server 2016 datacenter. Select a template:
+2. Type 'windows server 2016 datacenter'. Select a template:
 
 ![image](https://user-images.githubusercontent.com/11289124/29239740-d9e74e52-7f5d-11e7-96be-8c6a034b51b6.png)
 
 3. Click 'Create' below the form.
 4. Set the name for the new machine. It must be the same as you specify in 'DCMachineName' parameter.
-5. Choose HDD or SSD depending on your wallet.
+5. Choose 'HDD' or 'SSD' depending on your wallet.
